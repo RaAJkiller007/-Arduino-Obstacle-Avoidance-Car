@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Robotica Project</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f4f9fb;
+      color: #333;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: linear-gradient(90deg, #0a2540, #0dcaf0);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      flex-wrap: wrap;
+    }
+
+    .navbar h1 {
+      color: #fff;
+      font-size: 24px;
+      margin: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.85;
+    }
+
+    /* CONTENT */
+    .content {
+      margin-top: 110px;
+      padding: 25px;
+    }
+
+    section {
+      background: #fff;
+      padding: 35px;
+      border-radius: 12px;
+      margin-bottom: 45px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    }
+
+    h2 {
+      color: #0a2540;
+      margin-top: 0;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #0dcaf0;
+      color: #003049;
+      padding: 14px 26px;
+      text-decoration: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 500;
+      margin-top: 10px;
+    }
+
+    /* FLOWCHART */
+    .flowchart {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .box {
+      background: #e9f8fc;
+      border: 2px solid #0dcaf0;
+      padding: 14px 20px;
+      border-radius: 8px;
+      width: 260px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .arrow {
+      font-size: 22px;
+      color: #0dcaf0;
+      margin: 10px 0;
+    }
+
+    /* TIMELINE */
+    .timeline {
+      position: relative;
+      margin-left: 10px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      width: 4px;
+      height: 100%;
+      background: #0dcaf0;
+    }
+
+    .timeline-item {
+      margin-left: 40px;
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -34px;
+      top: 5px;
+      width: 14px;
+      height: 14px;
+      background: #0dcaf0;
+      border-radius: 50%;
+    }
+
+    /* ADDITIONAL INFO */
+    .info-btn {
+      background: #0dcaf0;
+      border: none;
+      color: #003049;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .extra-info {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      background: #e9f8fc;
+      border-radius: 10px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .navbar {
+        align-items: flex-start;
+      }
+      .nav-links {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <h1><i class="fa-solid fa-robot"></i> Robotica Project</h1>
+  <div class="nav-links">
+    <a href="#home"><i class="fa fa-house"></i> Home</a>
+    <a href="#overview"><i class="fa fa-circle-info"></i> Overview</a>
+    <a href="#flowchart"><i class="fa fa-diagram-project"></i> Flowchart</a>
+    <a href="#hardware"><i class="fa fa-microchip"></i> Hardware</a>
+    <a href="#software"><i class="fa fa-code"></i> Software</a>
+    <a href="#schematic"><i class="fa fa-project-diagram"></i> Schematic</a>
+    <a href="#components"><i class="fa fa-list"></i> Components</a>
+    <a href="#timeline"><i class="fa fa-clock"></i> Timeline</a>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <section id="home">
+    <h2 style="display:flex; gap:15px; align-items:center;">
+      Home
+      <button class="info-btn" onclick="toggleInfo()">Additional Info</button>
+    </h2>
+
+    <p>
+      The Robotica Project is an Arduino-based obstacle avoidance smart car designed and simulated using Tinkercad. The robot uses a single ultrasonic sensor to detect obstacles in its path and automatically changes direction to avoid collisions. A servo motor is used to adjust the sensor’s viewing angle, while DC motors controlled through an L293D motor driver enable smooth movement of the robot.
+
+The project focuses on understanding sensor-based automation, motor control, and embedded system programming. It is fully autonomous and does not require Bluetooth or manual control.
+    </p>
+
+    <div id="extraInfo" class="extra-info">
+      <h3>5-Line Description</h3>
+      <p>
+        Arduino-based obstacle avoidance robot using ultrasonic sensor.
+        Detects obstacles and changes direction automatically.
+        Motors controlled using L293D motor driver.
+        Servo motor scans surroundings.
+        Operates autonomously without manual control.
+      </p>
+
+      <h3>Aim</h3>
+      <p>To design and simulate an autonomous obstacle avoidance robot.</p>
+
+      <h3>Objectives</h3>
+      <ul>
+        <li>Understand Arduino automation</li>
+        <li>Interface sensors and motors</li>
+        <li>Learn motor driver control</li>
+        <li>Simulate using Tinkercad</li>
+      </ul>
+
+      <h3>Future Scope</h3>
+      <ul>
+        <li>Bluetooth/Wi-Fi control</li>
+        <li>Multiple sensors</li>
+        <li>AI-based navigation</li>
+        <li>Real-world robotics applications</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="overview">
+    <h2>Overview</h2>
+    <ul>
+      <li>Single Ultrasonic Sensor Obstacle Avoidance</li>
+      <li>DC Motor Control using L293D</li>
+      <li>Servo Motor for Direction Control</li>
+      <li>Tinkercad-based Simulation</li>
+    </ul>
+  </section>
+
+  <section id="flowchart">
+    <h2>Flowchart</h2>
+    <div class="flowchart">
+      <div class="box">Start</div>
+      <div class="arrow">↓</div>
+      <div class="box">Initialize Arduino & Sensors</div>
+      <div class="arrow">↓</div>
+      <div class="box">Read Ultrasonic Distance</div>
+      <div class="arrow">↓</div>
+      <div class="box">Obstacle Detected?</div>
+      <div class="arrow">↓</div>
+      <div class="box">Control Motors</div>
+      <div class="arrow">↓</div>
+      <div class="box">Repeat</div>
+    </div>
+  </section>
+
+  <section id="hardware">
+    <h2>Hardware</h2>
+    <ul>
+      <li>Arduino Uno R3</li>
+      <li>L293D Motor Driver</li>
+      <li>DC Motors</li>
+      <li>HC-SR04 Sensor</li>
+      <li>Servo Motor</li>
+      <li>9V Battery</li>
+    </ul>
+  </section>
+
+  <section id="software">
+    <h2>Software</h2>
+    <img src="circuit.png">
+    <a class="btn" href="https://www.tinkercad.com/things/8PRT9YeqJO0/editel" target="_blank">
+      Open Tinkercad Simulation
+    </a>
+  </section>
+
+  <section id="schematic">
+    <h2>Schematic</h2>
+    <img src="schematic.png">
+  </section>
+
+  <section id="components">
+    <h2>Components</h2>
+    <img src="components.png">
+  </section>
+
+  <section id="timeline">
+    <h2>Timeline</h2>
+    <div class="timeline">
+      <div class="timeline-item"><h4>8 Nov</h4><p>Idea & research</p></div>
+      <div class="timeline-item"><h4>15 Nov</h4><p>Components selection</p></div>
+      <div class="timeline-item"><h4>22 Nov</h4><p>Programming</p></div>
+      <div class="timeline-item"><h4>29 Nov</h4><p>Testing</p></div>
+      <div class="timeline-item"><h4>6 Dec</h4><p>Simulation</p></div>
+      <div class="timeline-item"><h4>13 Dec</h4><p>Final submission</p></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  function toggleInfo() {
+    const info = document.getElementById("extraInfo");
+    info.style.display = info.style.display === "block" ? "none" : "block";
+  }
+</script>
+
+</body>
+</html>
